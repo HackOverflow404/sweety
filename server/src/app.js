@@ -41,7 +41,17 @@ export function createApp() {
   app.use(helmet());
   app.use(cors({ origin: config.clientOrigin }));
   app.use(express.json({ limit: '10kb' }));
-  if (!config.isTest) app.use(pinoHttp({ logger }));
+  if (!config.isTest) {
+    app.use(
+      pinoHttp({
+        logger,
+        serializers: {
+          req: (req) => ({ method: req.method, url: req.url }),
+          res: (res) => ({ statusCode: res.statusCode }),
+        },
+      }),
+    );
+  }
   app.use(resolveTimeZone);
 
   app.get('/api/health', async (_req, res) => {
