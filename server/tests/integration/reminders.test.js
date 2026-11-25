@@ -48,3 +48,21 @@ describe('daily reminder job', () => {
     expect(await logMissedReadings(daysAgo(5), TEST_TIME_ZONE)).toEqual([]);
   });
 });
+
+describe('GET /api/reminders', () => {
+  it('drops a reminder once the missing readings are added', async () => {
+    const date = daysAgo(2);
+    const patient = await createUser();
+    await backdateAccounts();
+    await logMissedReadings(date, TEST_TIME_ZONE);
+
+    let res = await patient.auth(api().get('/api/reminders')).expect(200);
+    expect(res.body.reminders).toEqual([{ date, readingsCount: 0 }]);
+
+    for (const slot of ALL_SLOTS) {
+      await addReading(patient, { date, slot, value: 110 }).expect(201);
+    }
+    res = await patient.auth(api().get('/api/reminders')).expect(200);
+    expect(res.body.reminders).toEqual([]);
+  });
+});

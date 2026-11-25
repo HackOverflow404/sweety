@@ -24,13 +24,20 @@ export async function insertMissedReadingReminders(date, timeZone) {
   return rows;
 }
 
-export async function findRecentReminders(userId, sinceDate) {
+/**
+ * Recent reminder days that are *still* incomplete: if the patient has since backfilled the
+ * missing readings, the reminder no longer shows.
+ */
+export async function findOpenReminders(userId, sinceDate) {
   const { rows } = await query(
-    `SELECT reminder_date AS date, readings_count AS "readingsCount"
-     FROM reminder_logs
-     WHERE user_id = $1 AND reminder_date >= $2
-     ORDER BY reminder_date DESC`,
-    [userId, sinceDate],
+    `SELECT rl.reminder_date AS date, COUNT(r.id)::int AS "readingsCount"
+     FROM reminder_logs rl
+     LEFT JOIN readings r ON r.user_id = rl.user_id AND r.reading_date = rl.reminder_date
+     WHERE rl.user_id = $1 AND rl.reminder_date >= $2
+     GROUP BY rl.reminder_date
+     HAVING COUNT(r.id) < $3
+     ORDER BY rl.reminder_date DESC`,
+    [userId, sinceDate, MAX_READINGS_PER_DAY],
   );
   return rows;
 }

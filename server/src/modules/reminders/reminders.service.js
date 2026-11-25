@@ -14,8 +14,8 @@ export async function logMissedReadings(date, timeZone) {
   return logged;
 }
 
-/** Reminders from the last week, excluding today (the day isn't over yet). */
+/** Days from the last week that were flagged and still have fewer than four readings. */
 export function listRecentReminders(userId, timeZone) {
   const since = addDays(todayInTimeZone(timeZone), -RECENT_DAYS);
-  return remindersRepository.findRecentReminders(userId, since);
+  return remindersRepository.findOpenReminders(userId, since);
 }
