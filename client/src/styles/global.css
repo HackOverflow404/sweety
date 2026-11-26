@@ -575,4 +575,13 @@ select[aria-invalid='true'] {
   .app-header__user .muted {
     display: none;
   }
+
+  .app-header__inner {
+    row-gap: 0.5rem;
+  }
+
+  .app-nav {
+    order: 3;
+    width: 100%;
+  }
 }
