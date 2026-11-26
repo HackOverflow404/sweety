@@ -41,6 +41,7 @@ services:
       APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
       CLIENT_ORIGIN: http://localhost:8080
     command: sh -c "node src/db/migrate.js && node src/server.js"
+    restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
@@ -63,6 +64,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-change-me-this-is-only-for-local-docker-runs}
       APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
     command: node src/worker.js
+    restart: unless-stopped
     depends_on:
       api:
         condition: service_healthy

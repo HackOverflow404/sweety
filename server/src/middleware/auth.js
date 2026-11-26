@@ -12,7 +12,7 @@ export async function authenticate(req, _res, next) {
 
   let payload;
   try {
-    payload = jwt.verify(token, config.jwt.secret);
+    payload = jwt.verify(token, config.jwt.secret, { algorithms: ['HS256'] });
   } catch {
     throw AppError.unauthorized('Your session has expired. Please log in again.');
   }

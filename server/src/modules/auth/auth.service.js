@@ -12,6 +12,7 @@ const DUMMY_PASSWORD_HASH = bcrypt.hashSync('not-a-real-password', config.bcrypt
 
 function signToken(user) {
   return jwt.sign({ sub: String(user.id), role: user.role }, config.jwt.secret, {
+    algorithm: 'HS256',
     expiresIn: config.jwt.expiresIn,
   });
 }
