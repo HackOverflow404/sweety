@@ -21,7 +21,10 @@ export async function addDoctor(req, res) {
 }
 
 export async function removeDoctor(req, res) {
-  const doctorId = parseIdParam(req.params.doctorId, 'You are not sharing your reports with this doctor.');
+  const doctorId = parseIdParam(
+    req.params.doctorId,
+    'You are not sharing your reports with this doctor.',
+  );
   await sharingService.stopSharing(req.user.id, doctorId);
   res.status(204).end();
 }

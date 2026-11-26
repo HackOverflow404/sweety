@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 
 import AuthLayout from '../components/AuthLayout.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { homePathFor } from '../routes/ProtectedRoute.jsx';
+import { homePathFor } from '../routes/paths.js';
 
 export default function LoginPage() {
   const { login } = useAuth();

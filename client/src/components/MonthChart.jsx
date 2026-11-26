@@ -11,28 +11,14 @@ import {
   YAxis,
 } from 'recharts';
 
+import { buildChartRows } from '../utils/chart.js';
+
 const SLOT_COLORS = {
   morning_fasting: '#2563eb',
   after_breakfast: '#d97706',
   after_lunch: '#059669',
   after_dinner: '#c026d3',
 };
-
-/** One row per day of the month up to the selected date, one column per slot. */
-export function buildChartRows(series, monthStart, selectedDate) {
-  const lastDay = Number(selectedDate.slice(8, 10));
-  const prefix = monthStart.slice(0, 8);
-  const rows = Array.from({ length: lastDay }, (_, index) => ({
-    day: index + 1,
-    date: `${prefix}${String(index + 1).padStart(2, '0')}`,
-  }));
-
-  for (const reading of series) {
-    const row = rows[Number(reading.date.slice(8, 10)) - 1];
-    if (row) row[reading.slot] = reading.value;
-  }
-  return rows;
-}
 
 export default function MonthChart({ series, monthStart, selectedDate }) {
   const rows = buildChartRows(series, monthStart, selectedDate);
@@ -47,10 +33,18 @@ export default function MonthChart({ series, monthStart, selectedDate }) {
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={rows} margin={{ top: 8, right: 16, bottom: 0, left: -8 }}>
             <CartesianGrid stroke="#e5e7eb" strokeDasharray="3 3" />
-            <ReferenceArea y1={TARGET_RANGE.low} y2={TARGET_RANGE.high} fill="#16a34a" fillOpacity={0.07} />
+            <ReferenceArea
+              y1={TARGET_RANGE.low}
+              y2={TARGET_RANGE.high}
+              fill="#16a34a"
+              fillOpacity={0.07}
+            />
             <XAxis dataKey="day" tickLine={false} />
             <YAxis domain={[0, 'auto']} tickLine={false} width={48} />
-            <Tooltip labelFormatter={(day) => `Day ${day}`} formatter={(value) => `${value} mg/dl`} />
+            <Tooltip
+              labelFormatter={(day) => `Day ${day}`}
+              formatter={(value) => `${value} mg/dl`}
+            />
             <Legend itemSorter={null} />
             {SLOTS.map((slot) => (
               <Line

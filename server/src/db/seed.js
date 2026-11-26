@@ -55,7 +55,8 @@ function generateReadings({ today, days, skipChance, seed }) {
       const [min, max] = SLOT_RANGES[slot];
       let value = between(min, max);
       const roll = random();
-      if (roll < 0.05) value = between(240, 320); // the odd spike
+      if (roll < 0.05)
+        value = between(240, 320); // the odd spike
       else if (roll < 0.07) value = between(58, 69); // and the odd low
 
       readings.push({ date, slot, value });
@@ -79,7 +80,12 @@ async function insertReadings(client, userId, readings) {
     `INSERT INTO readings (user_id, reading_date, slot, value_mgdl)
      SELECT $1, d, s::reading_slot, v
      FROM unnest($2::date[], $3::text[], $4::int[]) AS t(d, s, v)`,
-    [userId, readings.map((r) => r.date), readings.map((r) => r.slot), readings.map((r) => r.value)],
+    [
+      userId,
+      readings.map((r) => r.date),
+      readings.map((r) => r.slot),
+      readings.map((r) => r.value),
+    ],
   );
 }
 
@@ -95,7 +101,12 @@ async function seed() {
       ids[user.key] = await insertUser(client, user, passwordHash);
     }
 
-    const ashaReadings = generateReadings({ today, days: HISTORY_DAYS, skipChance: 0.08, seed: 42 });
+    const ashaReadings = generateReadings({
+      today,
+      days: HISTORY_DAYS,
+      skipChance: 0.08,
+      seed: 42,
+    });
     const raviReadings = generateReadings({ today, days: 40, skipChance: 0.3, seed: 7 });
     await insertReadings(client, ids.asha, ashaReadings);
     await insertReadings(client, ids.ravi, raviReadings);
@@ -113,7 +124,9 @@ async function seed() {
     await insertMissedReadingReminders(addDays(today, -offset), SEED_TIME_ZONE);
   }
 
-  console.log(`Seeded ${counts.asha} readings for Asha and ${counts.ravi} for Ravi (up to ${today}).`);
+  console.log(
+    `Seeded ${counts.asha} readings for Asha and ${counts.ravi} for Ravi (up to ${today}).`,
+  );
   console.log('Log in with:');
   for (const user of DEMO_USERS) {
     console.log(`  ${user.role.padEnd(8)} ${user.email} / ${DEMO_PASSWORD}`);

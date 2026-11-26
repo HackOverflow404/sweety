@@ -1,0 +1,5 @@
+package-lock.json
+PLAN.md
+docs/
+**/dist/
+.playwright-mcp/

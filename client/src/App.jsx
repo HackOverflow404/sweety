@@ -11,7 +11,8 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import ReportsPage from './pages/ReportsPage.jsx';
 import SharingPage from './pages/SharingPage.jsx';
 import GuestRoute from './routes/GuestRoute.jsx';
-import ProtectedRoute, { homePathFor } from './routes/ProtectedRoute.jsx';
+import { homePathFor } from './routes/paths.js';
+import ProtectedRoute from './routes/ProtectedRoute.jsx';
 
 function HomeRedirect() {
   const { user, checkingSession } = useAuth();

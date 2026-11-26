@@ -11,7 +11,8 @@ afterAll(closeDatabase);
 const ALL_SLOTS = ['morning_fasting', 'after_breakfast', 'after_lunch', 'after_dinner'];
 
 // Users created by the API are "new today", so backdate them to make them eligible.
-const backdateAccounts = () => pool.query("UPDATE users SET created_at = now() - interval '30 days'");
+const backdateAccounts = () =>
+  pool.query("UPDATE users SET created_at = now() - interval '30 days'");
 
 describe('daily reminder job', () => {
   it('logs patients with fewer than four readings, once', async () => {

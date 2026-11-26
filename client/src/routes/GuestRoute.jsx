@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from 'react-router';
 
 import { useAuth } from '../context/AuthContext.jsx';
-import { homePathFor } from './ProtectedRoute.jsx';
+import { homePathFor } from './paths.js';
 
 /** Login and register pages: send already logged-in users to their home page. */
 export default function GuestRoute() {

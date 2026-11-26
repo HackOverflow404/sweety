@@ -1,10 +1,4 @@
-import {
-  GLUCOSE_MAX,
-  GLUCOSE_MIN,
-  MESSAGES,
-  SLOTS,
-  validateReadingInput,
-} from '@sweety/shared';
+import { GLUCOSE_MAX, GLUCOSE_MIN, MESSAGES, SLOTS, validateReadingInput } from '@sweety/shared';
 import { useState } from 'react';
 
 import { localToday } from '../utils/format.js';

@@ -31,7 +31,12 @@ export function createReportCache({ redis, ttlSeconds, logger }) {
 
     const report = await compute();
     try {
-      await redis.set(reportKey(patientId, version, date), JSON.stringify(report), 'EX', ttlSeconds);
+      await redis.set(
+        reportKey(patientId, version, date),
+        JSON.stringify(report),
+        'EX',
+        ttlSeconds,
+      );
     } catch (err) {
       logger?.warn({ err: err.message }, 'Report cache write failed');
     }

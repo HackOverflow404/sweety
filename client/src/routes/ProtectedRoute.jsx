@@ -1,10 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
 
 import { useAuth } from '../context/AuthContext.jsx';
-
-export function homePathFor(user) {
-  return user?.role === 'doctor' ? '/patients' : '/readings';
-}
+import { homePathFor } from './paths.js';
 
 /** Renders child routes only for logged-in users, optionally limited to one role. */
 export default function ProtectedRoute({ role }) {

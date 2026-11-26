@@ -51,9 +51,9 @@ describe('validateReadingInput', () => {
   });
 
   it('returns clean data', () => {
-    expect(
-      validateReadingInput({ value: '110', date: '2026-10-15', slot: 'after_lunch' }),
-    ).toEqual({ data: { value: 110, date: '2026-10-15', slot: 'after_lunch' } });
+    expect(validateReadingInput({ value: '110', date: '2026-10-15', slot: 'after_lunch' })).toEqual(
+      { data: { value: 110, date: '2026-10-15', slot: 'after_lunch' } },
+    );
   });
 });
 

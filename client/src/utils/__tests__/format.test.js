@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildChartRows } from '../../components/MonthChart.jsx';
+import { buildChartRows } from '../chart.js';
 import { formatAverage, formatDate, formatDateRange } from '../format.js';
 
 describe('format helpers', () => {

@@ -35,7 +35,9 @@ const worker = new Worker(
   { connection },
 );
 
-worker.on('completed', (job, result) => logger.info({ jobId: job.id, ...result }, 'Reminder job done'));
+worker.on('completed', (job, result) =>
+  logger.info({ jobId: job.id, ...result }, 'Reminder job done'),
+);
 worker.on('failed', (job, err) => logger.error({ jobId: job?.id, err }, 'Reminder job failed'));
 
 logger.info({ cron: config.reminderCron, tz: config.appTimeZone }, 'Reminder worker started');

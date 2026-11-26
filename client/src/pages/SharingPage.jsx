@@ -43,8 +43,8 @@ export default function SharingPage() {
     <div className="page">
       <h1>Share with your doctor</h1>
       <p className="muted">
-        Doctors you add here can see your reports. They can&apos;t change your readings, and you
-        can stop sharing at any time.
+        Doctors you add here can see your reports. They can&apos;t change your readings, and you can
+        stop sharing at any time.
       </p>
 
       <section className="card">

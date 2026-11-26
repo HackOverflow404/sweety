@@ -45,6 +45,8 @@ export function createApp() {
     app.use(
       pinoHttp({
         logger,
+        // Docker's health check hits this every few seconds.
+        autoLogging: { ignore: (req) => req.url === '/api/health' },
         serializers: {
           req: (req) => ({ method: req.method, url: req.url }),
           res: (res) => ({ statusCode: res.statusCode }),

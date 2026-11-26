@@ -34,7 +34,10 @@ export async function register({ name, email, password, role }) {
 
 export async function login({ email, password }) {
   const found = await findUserWithPasswordByEmail(email);
-  const passwordMatches = await bcrypt.compare(password, found?.passwordHash ?? DUMMY_PASSWORD_HASH);
+  const passwordMatches = await bcrypt.compare(
+    password,
+    found?.passwordHash ?? DUMMY_PASSWORD_HASH,
+  );
 
   if (!found || !passwordMatches) {
     throw AppError.unauthorized('Invalid email or password.');

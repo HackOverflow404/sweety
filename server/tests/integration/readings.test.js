@@ -34,7 +34,11 @@ describe('POST /api/readings', () => {
 
   it('creates a reading', async () => {
     const res = await addReading(patient, reading({ value: '125' })).expect(201);
-    expect(res.body.reading).toMatchObject({ date: daysAgo(1), slot: 'morning_fasting', value: 125 });
+    expect(res.body.reading).toMatchObject({
+      date: daysAgo(1),
+      slot: 'morning_fasting',
+      value: 125,
+    });
   });
 
   it('accepts today', async () => {
@@ -138,7 +142,10 @@ describe('ownership', () => {
     const list = await ravi.auth(api().get('/api/readings')).expect(200);
     expect(list.body.data).toEqual([]);
 
-    await ravi.auth(api().put(`/api/readings/${id}`)).send(reading({ value: 300 })).expect(404);
+    await ravi
+      .auth(api().put(`/api/readings/${id}`))
+      .send(reading({ value: 300 }))
+      .expect(404);
     await ravi.auth(api().delete(`/api/readings/${id}`)).expect(404);
     await asha.auth(api().delete(`/api/readings/${id}`)).expect(204);
   });

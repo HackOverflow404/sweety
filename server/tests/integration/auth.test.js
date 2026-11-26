@@ -14,7 +14,11 @@ describe('POST /api/auth/register', () => {
     const res = await api().post('/api/auth/register').send(newUser).expect(201);
 
     expect(res.body.token).toEqual(expect.any(String));
-    expect(res.body.user).toMatchObject({ name: 'Asha', email: 'asha@example.com', role: 'patient' });
+    expect(res.body.user).toMatchObject({
+      name: 'Asha',
+      email: 'asha@example.com',
+      role: 'patient',
+    });
     expect(res.body.user).not.toHaveProperty('passwordHash');
   });
 

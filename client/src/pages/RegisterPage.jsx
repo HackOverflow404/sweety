@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router';
 import AuthLayout from '../components/AuthLayout.jsx';
 import FieldError from '../components/FieldError.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { homePathFor } from '../routes/ProtectedRoute.jsx';
+import { homePathFor } from '../routes/paths.js';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -42,7 +42,13 @@ export default function RegisterPage() {
       <form className="stack" onSubmit={handleSubmit} noValidate>
         <div className="field">
           <label htmlFor="name">Name</label>
-          <input id="name" name="name" autoComplete="name" value={form.name} onChange={handleChange} />
+          <input
+            id="name"
+            name="name"
+            autoComplete="name"
+            value={form.name}
+            onChange={handleChange}
+          />
           <FieldError id="name-error" message={fieldError('name')} />
         </div>
         <div className="field">

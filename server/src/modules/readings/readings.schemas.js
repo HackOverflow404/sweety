@@ -8,7 +8,11 @@ const optionalDate = z
 
 export const listReadingsQuerySchema = z
   .object({
-    page: z.coerce.number('Page must be a number.').int().min(1, 'Page must be 1 or more.').default(1),
+    page: z.coerce
+      .number('Page must be a number.')
+      .int()
+      .min(1, 'Page must be 1 or more.')
+      .default(1),
     limit: z.coerce
       .number('Limit must be a number.')
       .int()
@@ -22,4 +26,3 @@ export const listReadingsQuerySchema = z
     message: '"from" must be on or before "to".',
     path: ['from'],
   });
-
