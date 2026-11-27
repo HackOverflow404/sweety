@@ -34,9 +34,16 @@ Built with Express, PostgreSQL and React. It's the MERN stack with PostgreSQL in
 **Readings:** add, edit, delete and paginated history. The yellow notice comes from the
 reminder job.
 
-| Readings                                           | Editing a reading                                  |
-| -------------------------------------------------- | -------------------------------------------------- |
-| ![Readings page](docs/screenshots/02-readings.png) | ![Edit mode](docs/screenshots/14-edit-reading.png) |
+<table>
+  <tr>
+    <th width="50%">Readings</th>
+    <th width="50%">Editing a reading</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/02-readings.png" alt="Readings page" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/14-edit-reading.png" alt="Edit mode" width="100%"></td>
+  </tr>
+</table>
 
 **Validation:** every rule from the brief, with the message shown next to the field it belongs to.
 
@@ -62,21 +69,46 @@ Date cannot be in the future
 
 **Reports:** daily, month-to-date and previous month, with a friendly empty state.
 
-| Reports with chart                          | No readings in range                                        |
-| ------------------------------------------- | ----------------------------------------------------------- |
-| ![Reports](docs/screenshots/04-reports.png) | ![Empty state](docs/screenshots/05-reports-empty-state.png) |
+<table>
+  <tr>
+    <th width="50%">Reports with chart</th>
+    <th width="50%">No readings in range</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/04-reports.png" alt="Reports" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/05-reports-empty-state.png" alt="Empty state" width="100%"></td>
+  </tr>
+</table>
 
 **Sharing and the doctor view**
 
-| Patient shares with a doctor                | Doctor's patient list                                | Doctor viewing a patient                                           |
-| ------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------ |
-| ![Sharing](docs/screenshots/06-sharing.png) | ![Patients](docs/screenshots/07-doctor-patients.png) | ![Patient reports](docs/screenshots/08-doctor-patient-reports.png) |
+<table>
+  <tr>
+    <th width="50%">Patient shares with a doctor</th>
+    <th width="50%">Doctor's patient list</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/06-sharing.png" alt="Sharing" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/07-doctor-patients.png" alt="Patients" width="100%"></td>
+  </tr>
+</table>
+
+Doctor viewing a patient's reports (read-only)
+
+![Patient reports](docs/screenshots/08-doctor-patient-reports.png)
 
 **Login and sign-up**
 
-| Login                                   | Sign-up validation                                                  |
-| --------------------------------------- | ------------------------------------------------------------------- |
-| ![Login](docs/screenshots/01-login.png) | ![Register validation](docs/screenshots/09-register-validation.png) |
+<table>
+  <tr>
+    <th width="50%">Login</th>
+    <th width="50%">Sign-up validation</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/01-login.png" alt="Login" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/09-register-validation.png" alt="Register validation" width="100%"></td>
+  </tr>
+</table>
 
 **Mobile**
 
