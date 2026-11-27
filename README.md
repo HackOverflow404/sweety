@@ -129,20 +129,21 @@ so never point it at real data.
 
 Everything is listed in [`.env.example`](.env.example).
 
-| Variable            | Default                  | Purpose                                         |
-| ------------------- | ------------------------ | ----------------------------------------------- |
-| `DATABASE_URL`      | required                 | Postgres connection string                      |
-| `TEST_DATABASE_URL` | `…/sweety_test`          | Database used by the server tests               |
-| `JWT_SECRET`        | required                 | Signing key (32+ chars enforced in production)  |
-| `JWT_EXPIRES_IN`    | `1d`                     | Token lifetime                                  |
-| `BCRYPT_ROUNDS`     | `10`                     | bcrypt cost factor                              |
-| `APP_TIMEZONE`      | `Asia/Kolkata`           | Fallback zone for "today", and the reminder job |
-| `CLIENT_ORIGIN`     | `http://localhost:5173`  | Allowed CORS origin                             |
-| `REDIS_URL`         | `redis://localhost:6379` | Cache and job queue                             |
-| `CACHE_ENABLED`     | `true`                   | Set `false` to skip Redis for reports           |
-| `CACHE_TTL_SECONDS` | `3600`                   | Lifetime of a cached report                     |
-| `REMINDER_CRON`     | `0 21 * * *`             | When the reminder job runs (in `APP_TIMEZONE`)  |
-| `PORT`, `LOG_LEVEL` | `4000`, `info`           |                                                 |
+| Variable                | Default                  | Purpose                                                   |
+| ----------------------- | ------------------------ | --------------------------------------------------------- |
+| `DATABASE_URL`          | required                 | Postgres connection string                                |
+| `TEST_DATABASE_URL`     | `…/sweety_test`          | Database used by the server tests                         |
+| `JWT_SECRET`            | required                 | Signing key (32+ chars enforced in production)            |
+| `JWT_EXPIRES_IN`        | `1d`                     | Token lifetime                                            |
+| `BCRYPT_ROUNDS`         | `10`                     | bcrypt cost factor                                        |
+| `APP_TIMEZONE`          | `Asia/Kolkata`           | Fallback zone for "today", and the reminder job           |
+| `CLIENT_ORIGIN`         | `http://localhost:5173`  | Allowed CORS origin                                       |
+| `REDIS_URL`             | `redis://localhost:6379` | Cache and job queue                                       |
+| `CACHE_ENABLED`         | `true`                   | Set `false` to skip Redis for reports                     |
+| `CACHE_TTL_SECONDS`     | `3600`                   | Lifetime of a cached report                               |
+| `REMINDER_CRON`         | `0 21 * * *`             | When the reminder job runs (in `APP_TIMEZONE`)            |
+| `PORT`, `LOG_LEVEL`     | `4000`, `info`           |                                                           |
+| `VITE_API_PROXY_TARGET` | `http://localhost:4000`  | Where the Vite dev server proxies `/api` (shell variable) |
 
 ## API
 
