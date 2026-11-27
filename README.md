@@ -38,19 +38,27 @@ reminder job.
 | -------------------------------------------------- | -------------------------------------------------- |
 | ![Readings page](docs/screenshots/02-readings.png) | ![Edit mode](docs/screenshots/14-edit-reading.png) |
 
-**Validation:** each rule from the brief, with the message shown next to the field it belongs to.
+**Validation:** every rule from the brief, with the message shown next to the field it belongs to.
 
-| Value is required                                               | Value must be 40–600                                             |
-| --------------------------------------------------------------- | ---------------------------------------------------------------- |
-| ![Value required](docs/screenshots/10-error-value-required.png) | ![Value out of range](docs/screenshots/11-error-value-range.png) |
+Value is required
 
-| One reading per slot per day                                    | Max 4 readings per day                                    |
-| --------------------------------------------------------------- | --------------------------------------------------------- |
-| ![Duplicate slot](docs/screenshots/03-duplicate-slot-error.png) | ![Daily limit](docs/screenshots/13-error-daily-limit.png) |
+![Value required](docs/screenshots/10-error-value-required.png)
 
-| Date cannot be in the future                              | Sign-up validation                                                  |
-| --------------------------------------------------------- | ------------------------------------------------------------------- |
-| ![Future date](docs/screenshots/12-error-future-date.png) | ![Register validation](docs/screenshots/09-register-validation.png) |
+Value must be a whole number between 40 and 600
+
+![Value out of range](docs/screenshots/11-error-value-range.png)
+
+Only one reading per slot per day (rejected by the API, shown on the slot field)
+
+![Duplicate slot](docs/screenshots/03-duplicate-slot-error.png)
+
+Maximum 4 readings per day
+
+![Daily limit](docs/screenshots/13-error-daily-limit.png)
+
+Date cannot be in the future
+
+![Future date](docs/screenshots/12-error-future-date.png)
 
 **Reports:** daily, month-to-date and previous month, with a friendly empty state.
 
@@ -58,17 +66,21 @@ reminder job.
 | ------------------------------------------- | ----------------------------------------------------------- |
 | ![Reports](docs/screenshots/04-reports.png) | ![Empty state](docs/screenshots/05-reports-empty-state.png) |
 
-**Sharing and doctor view**
+**Sharing and the doctor view**
 
 | Patient shares with a doctor                | Doctor's patient list                                | Doctor viewing a patient                                           |
 | ------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------ |
 | ![Sharing](docs/screenshots/06-sharing.png) | ![Patients](docs/screenshots/07-doctor-patients.png) | ![Patient reports](docs/screenshots/08-doctor-patient-reports.png) |
 
-**Login and mobile**
+**Login and sign-up**
 
-| Login                                   | Mobile                                                    |
-| --------------------------------------- | --------------------------------------------------------- |
-| ![Login](docs/screenshots/01-login.png) | ![Mobile reports](docs/screenshots/15-mobile-reports.png) |
+| Login                                   | Sign-up validation                                                  |
+| --------------------------------------- | ------------------------------------------------------------------- |
+| ![Login](docs/screenshots/01-login.png) | ![Register validation](docs/screenshots/09-register-validation.png) |
+
+**Mobile**
+
+<img src="docs/screenshots/15-mobile-reports.png" alt="Reports on a phone" width="320">
 
 ## Tech stack
 
